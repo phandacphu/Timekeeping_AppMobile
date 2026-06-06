@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/dashboardFragment">
+
+    <fragment
+        android:id="@+id/dashboardFragment"
+        android:name="com.example.chamcongxaydung.ui.dashboard.DashboardFragment"
+        android:label="Dashboard" />
+
+    <fragment
+        android:id="@+id/attendanceFragment"
+        android:name="com.example.chamcongxaydung.ui.attendance.AttendanceFragment"
+        android:label="Attendance" />
+
+    <fragment
+        android:id="@+id/advanceFragment"
+        android:name="com.example.chamcongxaydung.ui.advance.AdvanceFragment"
+        android:label="Advance" />
+
+    <fragment
+        android:id="@+id/workerFragment"
+        android:name="com.example.chamcongxaydung.ui.worker.WorkerFragment"
+        android:label="Worker" />
+
+    <fragment
+        android:id="@+id/projectFragment"
+        android:name="com.example.chamcongxaydung.ui.project.ProjectFragment"
+        android:label="Project" />
+
+</navigation>

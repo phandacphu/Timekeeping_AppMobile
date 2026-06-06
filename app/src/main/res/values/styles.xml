@@ -1,0 +1,16 @@
+<resources>
+    <style name="CircleImageView">
+        <item name="cornerSize">50%</item>
+    </style>
+
+    <style name="RoundedImageView">
+        <item name="cornerSize">12dp</item>
+    </style>
+
+    <style name="Theme.DineOps" parent="Theme.MaterialComponents.Light.NoActionBar">
+        <item name="colorPrimary">#003366</item>
+
+        <item name="boxStrokeColor">#A0A0A0</item>
+        <item name="colorOnSurface">#333333</item>
+    </style>
+</resources>
