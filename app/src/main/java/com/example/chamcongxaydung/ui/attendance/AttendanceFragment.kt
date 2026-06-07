@@ -1,28 +1,32 @@
 package com.example.chamcongxaydung.ui.attendance
 
 import android.os.Bundle
-import android.widget.Toast
-import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.Toast
+import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.example.chamcongxaydung.data.database.AppDatabaseProvider
 import com.example.chamcongxaydung.data.entity.Attendance
 import com.example.chamcongxaydung.databinding.FragmentAttendanceBinding
+import com.example.chamcongxaydung.ui.attendance.adapter.WeekDayAdapter
+import com.example.chamcongxaydung.ui.attendance.model.WeekDay
 import kotlinx.coroutines.launch
 import java.text.SimpleDateFormat
-import java.util.Date
+import java.util.Calendar
 import java.util.Locale
-import java.time.LocalDate
 
 class AttendanceFragment : Fragment() {
 
     private var _binding: FragmentAttendanceBinding? = null
     private val binding get() = _binding!!
+
     private lateinit var attendanceAdapter: AttendanceAdapter
-    private var selectedDate = LocalDate.now()
+    private lateinit var weekDayAdapter: WeekDayAdapter
+
+    private var selectedDate = ""
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -30,11 +34,12 @@ class AttendanceFragment : Fragment() {
         savedInstanceState: Bundle?
     ): View {
 
-        _binding = FragmentAttendanceBinding.inflate(
-            inflater,
-            container,
-            false
-        )
+        _binding =
+            FragmentAttendanceBinding.inflate(
+                inflater,
+                container,
+                false
+            )
 
         return binding.root
     }
@@ -43,14 +48,19 @@ class AttendanceFragment : Fragment() {
         view: View,
         savedInstanceState: Bundle?
     ) {
-        super.onViewCreated(view, savedInstanceState)
+        super.onViewCreated(
+            view,
+            savedInstanceState
+        )
 
         binding.rvAttendance.layoutManager =
             LinearLayoutManager(requireContext())
 
+        loadWeekDays()
         loadWorkers()
 
         binding.btnSaveAttendance.setOnClickListener {
+
             if (::attendanceAdapter.isInitialized) {
                 saveAttendance()
             }
@@ -84,6 +94,190 @@ class AttendanceFragment : Fragment() {
 
             binding.rvAttendance.adapter =
                 attendanceAdapter
+
+            loadAttendanceByDate(selectedDate)
+        }
+    }
+
+    private fun loadAttendanceByDate(
+        date: String
+    ) {
+
+        if (!::attendanceAdapter.isInitialized) {
+            return
+        }
+
+        lifecycleScope.launch {
+
+            val attendanceRecords =
+                AppDatabaseProvider
+                    .getDatabase(requireContext())
+                    .attendanceDao()
+                    .getAttendanceByDate(date)
+
+            attendanceAdapter
+                .getAttendanceList()
+                .forEach { worker ->
+
+                    worker.status = "NONE"
+
+                    val record =
+                        attendanceRecords.find {
+
+                            it.workerId ==
+                                    worker.workerId
+                        }
+
+                    if (record != null) {
+
+                        worker.status =
+                            record.status
+                    }
+                }
+
+            attendanceAdapter.notifyDataSetChanged()
+        }
+    }
+
+    private fun loadWeekDays() {
+
+        val weekDays = mutableListOf<WeekDay>()
+
+        val calendar = Calendar.getInstance()
+
+        calendar.firstDayOfWeek =
+            Calendar.MONDAY
+
+        calendar.set(
+            Calendar.DAY_OF_WEEK,
+            Calendar.MONDAY
+        )
+
+        val dayNames =
+            listOf(
+                "T2",
+                "T3",
+                "T4",
+                "T5",
+                "T6",
+                "T7",
+                "CN"
+            )
+
+        for (i in 0..6) {
+
+            val dayNumber =
+                SimpleDateFormat(
+                    "dd",
+                    Locale.getDefault()
+                ).format(calendar.time)
+
+            val fullDate =
+                SimpleDateFormat(
+                    "yyyy-MM-dd",
+                    Locale.getDefault()
+                ).format(calendar.time)
+
+            weekDays.add(
+                WeekDay(
+                    dayName = dayNames[i],
+                    dayNumber = dayNumber,
+                    fullDate = fullDate,
+                    isSelected = i == 0
+                )
+            )
+
+            calendar.add(
+                Calendar.DAY_OF_MONTH,
+                1
+            )
+        }
+
+        selectedDate =
+            weekDays.first().fullDate
+
+        binding.txtSelectedDate.text =
+            convertDateToVietnamese(
+                selectedDate
+            )
+
+        weekDayAdapter =
+            WeekDayAdapter(
+                weekDays
+            ) { day ->
+
+                selectedDate =
+                    day.fullDate
+
+                binding.txtSelectedDate.text =
+                    convertDateToVietnamese(
+                        selectedDate
+                    )
+
+                loadAttendanceByDate(
+                    selectedDate
+                )
+            }
+
+        binding.rvWeekDays.layoutManager =
+            LinearLayoutManager(
+                requireContext(),
+                LinearLayoutManager.HORIZONTAL,
+                false
+            )
+
+        binding.rvWeekDays.adapter =
+            weekDayAdapter
+    }
+
+    private fun convertDateToVietnamese(
+        dateString: String
+    ): String {
+
+        return try {
+
+            val inputFormat =
+                SimpleDateFormat(
+                    "yyyy-MM-dd",
+                    Locale.getDefault()
+                )
+
+            val date =
+                inputFormat.parse(
+                    dateString
+                )
+
+            val calendar =
+                Calendar.getInstance()
+
+            calendar.time = date!!
+
+            val dayOfWeek =
+                when (
+                    calendar.get(
+                        Calendar.DAY_OF_WEEK
+                    )
+                ) {
+                    Calendar.MONDAY -> "Thứ 2"
+                    Calendar.TUESDAY -> "Thứ 3"
+                    Calendar.WEDNESDAY -> "Thứ 4"
+                    Calendar.THURSDAY -> "Thứ 5"
+                    Calendar.FRIDAY -> "Thứ 6"
+                    Calendar.SATURDAY -> "Thứ 7"
+                    else -> "Chủ nhật"
+                }
+
+            val outputFormat =
+                SimpleDateFormat(
+                    "dd/MM/yyyy",
+                    Locale.getDefault()
+                )
+
+            "$dayOfWeek, ${outputFormat.format(date)}"
+
+        } catch (e: Exception) {
+
+            dateString
         }
     }
 
@@ -93,11 +287,12 @@ class AttendanceFragment : Fragment() {
 
             try {
 
-                val currentDate =
-                    SimpleDateFormat(
-                        "yyyy-MM-dd",
-                        Locale.getDefault()
-                    ).format(Date())
+                AppDatabaseProvider
+                    .getDatabase(requireContext())
+                    .attendanceDao()
+                    .deleteAttendanceByDate(
+                        selectedDate
+                    )
 
                 attendanceAdapter
                     .getAttendanceList()
@@ -106,7 +301,7 @@ class AttendanceFragment : Fragment() {
                         val attendance =
                             Attendance(
                                 workerId = item.workerId,
-                                date = currentDate,
+                                date = selectedDate,
                                 status = item.status
                             )
 
@@ -131,18 +326,6 @@ class AttendanceFragment : Fragment() {
                 ).show()
             }
         }
-    }
-
-    private fun updateMonthText() {
-
-        val month =
-            selectedDate.monthValue
-
-        val year =
-            selectedDate.year
-
-        binding.txtMonth.text =
-            "Tháng $month, $year"
     }
 
     override fun onDestroyView() {

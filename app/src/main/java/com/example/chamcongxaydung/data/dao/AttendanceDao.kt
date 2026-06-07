@@ -20,6 +20,13 @@ interface AttendanceDao {
             List<Attendance>
 
     @Query(
+        "SELECT * FROM attendance WHERE date = :date"
+    )
+    suspend fun getAttendanceByDate(
+        date: String
+    ): List<Attendance>
+
+    @Query(
         "DELETE FROM attendance WHERE date = :date"
     )
     suspend fun deleteAttendanceByDate(

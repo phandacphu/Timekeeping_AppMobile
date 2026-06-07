@@ -67,7 +67,7 @@
                 <ImageView
                     android:layout_width="48dp"
                     android:layout_height="48dp"
-                    android:src="@drawable/ic_camera_placeholder" />
+                    android:src="@drawable/ic_worker_placeholder" />
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
@@ -85,7 +85,7 @@
                 style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:hint="Tên công trình"
+                android:hint="      Tên công trình"
                 android:layout_marginBottom="16dp"
                 app:startIconDrawable="@drawable/ic_home">
                 <com.google.android.material.textfield.TextInputEditText
@@ -98,7 +98,7 @@
                 style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:hint="Tên chủ nhà"
+                android:hint="       Tên chủ nhà"
                 android:layout_marginBottom="16dp"
                 app:startIconDrawable="@drawable/ic_person">
                 <com.google.android.material.textfield.TextInputEditText
@@ -111,13 +111,14 @@
                 style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:hint="Địa chỉ"
-                app:startIconDrawable="@drawable/ic_location">
+                android:hint="       địa chỉ"
+                android:layout_marginBottom="16dp"
+                app:startIconDrawable="@drawable/ic_address">
+
                 <com.google.android.material.textfield.TextInputEditText
                     android:layout_width="match_parent"
-                    android:layout_height="100dp"
-                    android:gravity="top"
-                    android:inputType="textMultiLine" />
+                    android:layout_height="84dp"
+                    android:inputType="text" />
             </com.google.android.material.textfield.TextInputLayout>
 
         </LinearLayout>

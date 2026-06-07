@@ -9,7 +9,7 @@ import com.example.chamcongxaydung.ui.attendance.model.WeekDay
 
 class WeekDayAdapter(
     private val items: MutableList<WeekDay>,
-    private val onDayClick: (WeekDay) -> Unit
+    private val onClick: (WeekDay) -> Unit
 ) : RecyclerView.Adapter<WeekDayAdapter.ViewHolder>() {
 
     inner class ViewHolder(
@@ -30,6 +30,8 @@ class WeekDayAdapter(
 
         return ViewHolder(binding)
     }
+
+    override fun getItemCount() = items.size
 
     override fun onBindViewHolder(
         holder: ViewHolder,
@@ -83,11 +85,7 @@ class WeekDayAdapter(
 
             notifyDataSetChanged()
 
-            onDayClick(item)
+            onClick(item)
         }
-    }
-
-    override fun getItemCount(): Int {
-        return items.size
     }
 }

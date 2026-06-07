@@ -95,14 +95,14 @@
                         android:layout_height="wrap_content"
                         android:text="Tên công trình"
                         android:textSize="12sp"
-                        android:textColor="#333333" />
+                        android:textColor="#003366" />
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="Biệt thự Phố Đông"
                         android:textSize="16sp"
                         android:textStyle="bold"
-                        android:textColor="#003366"
+                        android:textColor="#333333"
                         android:layout_marginTop="4dp" />
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
@@ -125,14 +125,14 @@
                         android:layout_height="wrap_content"
                         android:text="Tên chủ nhà"
                         android:textSize="12sp"
-                        android:textColor="#333333" />
+                        android:textColor="#003366" />
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="Nguyễn Văn An"
                         android:textSize="16sp"
                         android:textStyle="bold"
-                        android:textColor="#003366"
+                        android:textColor="#333333"
                         android:layout_marginTop="4dp" />
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
@@ -155,13 +155,13 @@
                         android:layout_height="wrap_content"
                         android:text="Địa chỉ"
                         android:textSize="12sp"
-                        android:textColor="#333333" />
+                        android:textColor="#003366" />
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="123 Đường số 4, Phường Bình An, Quận 2, TP.HCM"
                         android:textSize="15sp"
-                        android:textColor="#003366"
+                        android:textColor="#333333"
                         android:layout_marginTop="4dp" />
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>

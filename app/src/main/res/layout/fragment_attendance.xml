@@ -2,7 +2,6 @@
 <androidx.constraintlayout.widget.ConstraintLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="#F8F9FA">
@@ -14,7 +13,6 @@
         android:background="#FFFFFF"
         android:paddingHorizontal="16dp"
         app:layout_constraintTop_toTopOf="parent">
-
         <ImageView
             android:id="@+id/btnBack"
             android:layout_width="24dp"
@@ -24,12 +22,11 @@
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent" />
-
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginStart="12dp"
-            android:text="Quản lý công trình"
+            android:text="Chấm công"
             android:textColor="#003366"
             android:textSize="18sp"
             android:textStyle="bold"
@@ -43,7 +40,7 @@
         android:layout_height="0dp"
         android:fillViewport="true"
         app:layout_constraintTop_toBottomOf="@id/topBar"
-        app:layout_constraintBottom_toTopOf="@id/fabAddWrapper">
+        app:layout_constraintBottom_toTopOf="@id/btnSaveAttendance">
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -52,6 +49,7 @@
             android:paddingBottom="16dp">
 
             <LinearLayout
+                android:id="@+id/layoutCalendarGroup"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_margin="16dp"
@@ -59,58 +57,102 @@
                 android:orientation="vertical"
                 android:padding="12dp">
 
-                <EditText
-                    android:id="@+id/etSearch"
+                <RelativeLayout
                     android:layout_width="match_parent"
-                    android:layout_height="48dp"
-                    android:background="@android:color/transparent"
-                    android:drawableStart="@drawable/ic_search"
-                    android:drawablePadding="8dp"
-                    android:hint="Tìm kiếm công trình..."
-                    android:textSize="15sp"
-                    android:paddingHorizontal="8dp" />
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="12dp">
+                    <TextView
+                        android:id="@+id/txtMonth"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Tuần hiện tại"
+                        android:textColor="#003366"
+                        android:textSize="16sp"
+                        android:textStyle="bold"
+                        android:layout_alignParentStart="true" />
+                    <LinearLayout
+                        android:id="@+id/btnCalendar"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_alignParentEnd="true">
+                        <ImageView
+                            android:layout_width="16dp"
+                            android:layout_height="16dp"
+                            android:src="@drawable/ic_calendar"
+                            app:tint="#FF7A00" />
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="4dp"
+                            android:text="Lịch"
+                            android:textColor="#FF7A00"
+                            android:textSize="14sp"
+                            android:textStyle="bold" />
+                    </LinearLayout>
+                </RelativeLayout>
+
+                <TextView
+                    android:id="@+id/txtSelectedDate"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="10dp"
+                    android:text="Ngày: --"
+                    android:textColor="#666666"
+                    android:textSize="14sp"/>
+
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/rvWeekDays"
+                    android:layout_width="match_parent"
+                    android:layout_height="70dp"
+                    android:nestedScrollingEnabled="false"
+                    android:overScrollMode="never" />
             </LinearLayout>
 
             <LinearLayout
-                android:id="@+id/layoutProjectList"
+                android:id="@+id/layoutMainContentGroup"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginHorizontal="16dp"
-                android:orientation="vertical">
+                android:background="@drawable/bg_border_black"
+                android:orientation="vertical"
+                android:padding="16dp">
 
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginBottom="8dp"
-                    android:text="Danh sách công trình"
-                    android:textColor="#003366"
-                    android:textStyle="bold"
-                    android:textSize="16sp" />
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="Chọn công trình" android:textColor="#003366" android:textSize="16sp"
+                    android:textStyle="bold" android:layout_marginBottom="8dp" />
+
+                <com.google.android.material.textfield.TextInputLayout
+                    style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox.ExposedDropdownMenu"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    app:hintEnabled="false" app:startIconDrawable="@drawable/ic_home"
+                    app:boxStrokeWidth="0dp" android:layout_marginBottom="16dp">
+                    <AutoCompleteTextView android:id="@+id/spinnerProject"
+                        android:layout_width="match_parent" android:layout_height="match_parent"
+                        android:text="Chung cư Sunrise City - Quận 7" android:inputType="none"
+                        android:textColor="#333333" android:paddingStart="40dp"
+                        android:background="@drawable/bg_border_black" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <View android:layout_width="match_parent" android:layout_height="1dp"
+                    android:background="#E0E0E0" android:layout_marginBottom="16dp" />
 
                 <androidx.recyclerview.widget.RecyclerView
-                    android:id="@+id/rvProjects"
+                    android:id="@+id/rvAttendance"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:nestedScrollingEnabled="false"
-                    tools:listitem="@layout/item_project" />
+                    android:minHeight="200dp" />
             </LinearLayout>
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>
 
-    <FrameLayout
-        android:id="@+id/fabAddWrapper"
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnSaveAttendance"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        app:layout_constraintBottom_toBottomOf="parent">
-
-        <com.google.android.material.floatingactionbutton.FloatingActionButton
-            android:id="@+id/fabAdd"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_gravity="end|bottom"
-            android:layout_margin="24dp"
-            android:src="@drawable/ic_add"
-            app:backgroundTint="#FF7A00" />
-    </FrameLayout>
+        android:layout_height="48dp"
+        android:layout_margin="16dp"
+        android:backgroundTint="#FF7A00"
+        android:text="Lưu chấm công"
+        app:layout_constraintBottom_toBottomOf="parent" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

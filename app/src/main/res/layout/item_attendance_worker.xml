@@ -73,7 +73,6 @@
             android:text="Có mặt"
             android:textColor="#0F9D58"
             android:textSize="11sp"
-            android:textStyle="bold"
             app:backgroundTint="#E6F4EA"
             app:cornerRadius="8dp"
             app:icon="@drawable/ic_check_circle"
