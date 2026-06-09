@@ -97,6 +97,7 @@
                         android:textSize="12sp"
                         android:textColor="#003366" />
                     <TextView
+                        android:id="@+id/txtProjectName"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="Biệt thự Phố Đông"
@@ -127,6 +128,7 @@
                         android:textSize="12sp"
                         android:textColor="#003366" />
                     <TextView
+                        android:id="@+id/txtOwnerName"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="Nguyễn Văn An"
@@ -157,6 +159,7 @@
                         android:textSize="12sp"
                         android:textColor="#003366" />
                     <TextView
+                        android:id="@+id/txtAddress"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="123 Đường số 4, Phường Bình An, Quận 2, TP.HCM"

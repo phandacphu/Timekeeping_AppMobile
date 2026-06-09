@@ -42,7 +42,7 @@ class WorkerAdapter(
         holder.binding.txtName.text =
             worker.fullName
 
-        holder.binding.txtType.text =
+        holder.binding.tvRole.text =
             worker.workerType
 
         val salaryFormatted =

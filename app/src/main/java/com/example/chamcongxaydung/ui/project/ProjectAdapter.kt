@@ -1,7 +1,9 @@
 package com.example.chamcongxaydung.ui.project
 
+import android.content.Intent
 import android.view.LayoutInflater
 import android.view.ViewGroup
+import android.widget.Toast
 import androidx.recyclerview.widget.RecyclerView
 import com.example.chamcongxaydung.data.entity.Project
 import com.example.chamcongxaydung.databinding.ItemProjectBinding
@@ -13,6 +15,8 @@ class ProjectAdapter(
     inner class ProjectViewHolder(
         val binding: ItemProjectBinding
     ) : RecyclerView.ViewHolder(binding.root)
+
+
 
     override fun onCreateViewHolder(
         parent: ViewGroup,
@@ -48,5 +52,21 @@ class ProjectAdapter(
 
         holder.binding.tvAddress.text =
             "Địa chỉ: ${project.address}"
+
+        holder.binding.root.setOnClickListener {
+
+            val intent =
+                Intent(
+                    holder.itemView.context,
+                    ProjectDetailActivity::class.java
+                )
+
+            intent.putExtra(
+                "PROJECT_ID",
+                project.id
+            )
+
+            holder.itemView.context.startActivity(intent)
+        }
     }
 }

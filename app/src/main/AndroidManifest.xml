@@ -11,10 +11,7 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.ChamCongXayDung">
-        <activity
-            android:name=".ui.worker.AddWorkerActivity"/>
-        <activity
-            android:name=".ui.worker.WorkerDetailActivity"/>
+
         <activity
             android:name=".MainActivity"
             android:exported="true">
@@ -24,6 +21,20 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <activity
+            android:name=".ui.worker.AddWorkerActivity"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".ui.worker.WorkerDetailActivity"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".ui.project.AddProjectActivity"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".ui.project.ProjectDetailActivity"
+            android:windowSoftInputMode="adjustResize" />
+
     </application>
 
 </manifest>

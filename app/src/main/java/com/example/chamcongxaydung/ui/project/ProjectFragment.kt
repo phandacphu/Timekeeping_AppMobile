@@ -1,5 +1,6 @@
 package com.example.chamcongxaydung.ui.project
 
+import android.content.Intent
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -45,6 +46,16 @@ class ProjectFragment : Fragment() {
             LinearLayoutManager(requireContext())
 
         loadProjects()
+
+        binding.fabAdd.setOnClickListener {
+
+            startActivity(
+                Intent(
+                    requireContext(),
+                    AddProjectActivity::class.java
+                )
+            )
+        }
     }
 
     private fun loadProjects() {
@@ -63,6 +74,12 @@ class ProjectFragment : Fragment() {
             binding.rvProjects.adapter =
                 ProjectAdapter(projects)
         }
+    }
+
+    override fun onResume() {
+        super.onResume()
+
+        loadProjects()
     }
 
     override fun onDestroyView() {

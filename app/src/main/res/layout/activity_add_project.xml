@@ -89,6 +89,7 @@
                 android:layout_marginBottom="16dp"
                 app:startIconDrawable="@drawable/ic_home">
                 <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/edtProjectName"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:inputType="text" />
@@ -102,6 +103,7 @@
                 android:layout_marginBottom="16dp"
                 app:startIconDrawable="@drawable/ic_person">
                 <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/edtOwnerName"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:inputType="text" />
@@ -116,6 +118,7 @@
                 app:startIconDrawable="@drawable/ic_address">
 
                 <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/edtAddress"
                     android:layout_width="match_parent"
                     android:layout_height="84dp"
                     android:inputType="text" />
