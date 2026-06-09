@@ -22,6 +22,7 @@ interface AttendanceDao {
     @Query(
         "SELECT * FROM attendance WHERE date = :date"
     )
+
     suspend fun getAttendanceByDate(
         date: String
     ): List<Attendance>
@@ -29,7 +30,25 @@ interface AttendanceDao {
     @Query(
         "DELETE FROM attendance WHERE date = :date"
     )
+
+
     suspend fun deleteAttendanceByDate(
         date: String
     )
+
+    @Query("""
+    SELECT COUNT(DISTINCT workerId)
+    FROM attendance
+    WHERE date = :date
+    """)
+    suspend fun getAttendanceCountByDate(
+        date: String
+    ): Int
+
+    @Query(
+        "SELECT COUNT(*) FROM attendance WHERE date = :date AND status = 'ABSENT'"
+    )
+    suspend fun getAbsentCountByDate(
+        date: String
+    ): Int
 }

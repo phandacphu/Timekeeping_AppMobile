@@ -17,14 +17,10 @@ import kotlinx.coroutines.launch
 import kotlin.collections.emptyList
 
 class WorkerFragment : Fragment() {
-
     private var _binding: FragmentWorkerBinding? = null
     private val binding get() = _binding!!
-
     private lateinit var workerAdapter: WorkerAdapter
-
     private var workerList = mutableListOf<Worker>()
-
     private var currentFilter = "ALL"
 
     override fun onCreateView(

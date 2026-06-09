@@ -5,30 +5,22 @@ import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.lifecycleScope
 import com.example.chamcongxaydung.data.database.AppDatabaseProvider
-import com.example.chamcongxaydung.databinding.ActivityProjectDetailBinding
+import com.example.chamcongxaydung.databinding.ActivityDetailProjectBinding
 import kotlinx.coroutines.launch
 
 class ProjectDetailActivity : AppCompatActivity() {
 
-    private lateinit var binding: ActivityProjectDetailBinding
+    private lateinit var binding: ActivityDetailProjectBinding
 
     private var projectId = -1
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        binding =
-            ActivityProjectDetailBinding.inflate(
-                layoutInflater
-            )
-
+        binding = ActivityDetailProjectBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-        projectId =
-            intent.getIntExtra(
-                "PROJECT_ID",
-                -1
-            )
+        projectId = intent.getIntExtra("PROJECT_ID", -1)
 
         loadProject()
 
@@ -42,41 +34,28 @@ class ProjectDetailActivity : AppCompatActivity() {
     }
 
     private fun loadProject() {
-
         lifecycleScope.launch {
-
-            val project =
-                AppDatabaseProvider
-                    .getDatabase(this@ProjectDetailActivity)
-                    .projectDao()
-                    .getProjectById(projectId)
+            val project = AppDatabaseProvider
+                .getDatabase(this@ProjectDetailActivity)
+                .projectDao()
+                .getProjectById(projectId)
 
             if (project != null) {
-
-                binding.txtProjectName.text =
-                    project.projectName
-
-                binding.txtOwnerName.text =
-                    project.ownerName
-
-                binding.txtAddress.text =
-                    project.address
+                binding.txtProjectName.text = project.projectName
+                binding.txtOwnerName.text = project.ownerName
+                binding.txtAddress.text = project.address
             }
         }
     }
 
     private fun deleteProject() {
-
         lifecycleScope.launch {
-
-            val project =
-                AppDatabaseProvider
-                    .getDatabase(this@ProjectDetailActivity)
-                    .projectDao()
-                    .getProjectById(projectId)
+            val project = AppDatabaseProvider
+                .getDatabase(this@ProjectDetailActivity)
+                .projectDao()
+                .getProjectById(projectId)
 
             if (project != null) {
-
                 AppDatabaseProvider
                     .getDatabase(this@ProjectDetailActivity)
                     .projectDao()

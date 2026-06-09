@@ -9,25 +9,22 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.lifecycleScope
 import com.example.chamcongxaydung.data.database.AppDatabaseProvider
 import com.example.chamcongxaydung.data.entity.Worker
-import com.example.chamcongxaydung.databinding.ActivityWorkerDetailBinding
+import com.example.chamcongxaydung.databinding.ActivityDetailWorkerBinding
 import kotlinx.coroutines.launch
 import java.text.NumberFormat
 import java.util.Locale
 import androidx.appcompat.app.AlertDialog
 
 class WorkerDetailActivity : AppCompatActivity() {
-
-    private lateinit var binding: ActivityWorkerDetailBinding
-
+    private lateinit var binding: ActivityDetailWorkerBinding
     private var workerId = 0
-
     private var currentWorker: Worker? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
         binding =
-            ActivityWorkerDetailBinding.inflate(layoutInflater)
+            ActivityDetailWorkerBinding.inflate(layoutInflater)
 
         setContentView(binding.root)
 

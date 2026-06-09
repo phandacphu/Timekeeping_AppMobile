@@ -34,6 +34,12 @@
         <activity
             android:name=".ui.project.ProjectDetailActivity"
             android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".ui.advance.AddAdvanceActivity"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".ui.advance.DetailAdvanceActivity"
+            android:windowSoftInputMode="adjustResize" />
 
     </application>
 

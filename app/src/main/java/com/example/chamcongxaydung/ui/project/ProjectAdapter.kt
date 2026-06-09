@@ -16,8 +16,6 @@ class ProjectAdapter(
         val binding: ItemProjectBinding
     ) : RecyclerView.ViewHolder(binding.root)
 
-
-
     override fun onCreateViewHolder(
         parent: ViewGroup,
         viewType: Int

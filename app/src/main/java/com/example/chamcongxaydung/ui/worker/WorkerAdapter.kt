@@ -13,7 +13,6 @@ class WorkerAdapter(
 ) : RecyclerView.Adapter<WorkerAdapter.WorkerViewHolder>() {
 
     private var workers = mutableListOf<Worker>()
-
     inner class WorkerViewHolder(
         val binding: ItemWorkerBinding
     ) : RecyclerView.ViewHolder(binding.root)

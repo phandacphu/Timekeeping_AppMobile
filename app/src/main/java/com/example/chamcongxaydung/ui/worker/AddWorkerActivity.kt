@@ -15,7 +15,6 @@ import java.text.NumberFormat
 import java.util.Locale
 
 class AddWorkerActivity : AppCompatActivity() {
-
     private lateinit var binding: ActivityAddWorkerBinding
 
     override fun onCreate(savedInstanceState: Bundle?) {

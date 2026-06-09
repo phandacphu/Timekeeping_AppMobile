@@ -19,13 +19,10 @@ import java.util.Calendar
 import java.util.Locale
 
 class AttendanceFragment : Fragment() {
-
     private var _binding: FragmentAttendanceBinding? = null
     private val binding get() = _binding!!
-
     private lateinit var attendanceAdapter: AttendanceAdapter
     private lateinit var weekDayAdapter: WeekDayAdapter
-
     private var selectedDate = ""
 
     override fun onCreateView(
@@ -145,24 +142,29 @@ class AttendanceFragment : Fragment() {
 
         val calendar = Calendar.getInstance()
 
-        calendar.firstDayOfWeek =
-            Calendar.MONDAY
+        // Lưu lại ngày hiện tại
+        val currentDate =
+            SimpleDateFormat(
+                "yyyy-MM-dd",
+                Locale.getDefault()
+            ).format(calendar.time)
 
+        // Đưa calendar về Thứ 2 đầu tuần
+        calendar.firstDayOfWeek = Calendar.MONDAY
         calendar.set(
             Calendar.DAY_OF_WEEK,
             Calendar.MONDAY
         )
 
-        val dayNames =
-            listOf(
-                "T2",
-                "T3",
-                "T4",
-                "T5",
-                "T6",
-                "T7",
-                "CN"
-            )
+        val dayNames = listOf(
+            "T2",
+            "T3",
+            "T4",
+            "T5",
+            "T6",
+            "T7",
+            "CN"
+        )
 
         for (i in 0..6) {
 
@@ -183,7 +185,7 @@ class AttendanceFragment : Fragment() {
                     dayName = dayNames[i],
                     dayNumber = dayNumber,
                     fullDate = fullDate,
-                    isSelected = i == 0
+                    isSelected = fullDate == currentDate
                 )
             )
 
@@ -193,8 +195,8 @@ class AttendanceFragment : Fragment() {
             )
         }
 
-        selectedDate =
-            weekDays.first().fullDate
+        // Chọn mặc định là ngày hôm nay
+        selectedDate = currentDate
 
         binding.txtSelectedDate.text =
             convertDateToVietnamese(
@@ -206,8 +208,7 @@ class AttendanceFragment : Fragment() {
                 weekDays
             ) { day ->
 
-                selectedDate =
-                    day.fullDate
+                selectedDate = day.fullDate
 
                 binding.txtSelectedDate.text =
                     convertDateToVietnamese(
